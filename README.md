@@ -22,7 +22,7 @@ This extension operates **100% locally** on your device.
 ## 🚀 Installation
 
 ### From the Firefox Add-ons Store
-[Download on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/supercharge-my-netflix/)
+*(Extension is pending approval. I'll add the link soon.)*
 
 ### Manual / Developer Installation
 If you want to run the code locally or modify it:
