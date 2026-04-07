@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Auto-Skip</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red:        #E50914;
+      --red-dim:    #8B0000;
+      --bg:         #0d0d0d;
+      --surface:    #1a1a1a;
+      --border:     #2a2a2a;
+      --text:       #e8e8e8;
+      --text-muted: #666;
+      --on:         #E50914;
+      --off:        #333;
+      --track-w:    44px;
+      --track-h:    24px;
+      --thumb:      20px;
+    }
+
+    body {
+      width: 280px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--red);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg {
+      width: 14px;
+      height: 14px;
+      fill: white;
+    }
+
+    .header-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .header-text p {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 14px 16px 6px;
+    }
+
+    /* ── Feature rows ── */
+    .features {
+      padding: 0 0 6px;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .feature-row:last-child {
+      border-bottom: none;
+    }
+
+    .feature-row:hover {
+      background: var(--surface);
+    }
+
+    .feature-row.disabled-row {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .feature-info {
+      flex: 1;
+      padding-right: 12px;
+    }
+
+    .feature-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .feature-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* ── Toggle switch ── */
+    .toggle {
+      position: relative;
+      width: var(--track-w);
+      height: var(--track-h);
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .track {
+      position: absolute;
+      inset: 0;
+      background: var(--off);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .track::after {
+      content: '';
+      position: absolute;
+      width: var(--thumb);
+      height: var(--thumb);
+      top: 2px;
+      left: 2px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .toggle input:checked + .track {
+      background: var(--on);
+    }
+
+    .toggle input:checked + .track::after {
+      transform: translateX(calc(var(--track-w) - var(--thumb) - 4px));
+    }
+
+    .feature-row.disabled-row .track {
+      cursor: not-allowed;
+    }
+
+    /* ── Coming soon badge ── */
+    .badge {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--border);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 8px 16px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3a3a3a;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+
+    .status-dot.active {
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+    }
+
+    .status-text {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-left: 6px;
+      flex: 1;
+    }
+
+    .version {
+      font-size: 9px;
+      color: #3a3a3a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-mark">
+      <!-- Fast-forward icon -->
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="1,2 7,8 1,14"/>
+        <polygon points="7,2 13,8 7,14"/>
+        <rect x="13" y="2" width="2" height="12" rx="1"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Netflix Auto-Skip</h1>
+      <p>CONTENT SKIP MANAGER</p>
+    </div>
+  </div>
+
+  <p class="section-label">Skip Features</p>
+
+  <div class="features" id="features">
+
+    <label class="feature-row" data-key="autoSkip">
+      <div class="feature-info">
+        <div class="feature-name">Auto Skip</div>
+        <div class="feature-desc">Intro · Recap · Credits · Still Watching</div>
+      </div>
+      <div class="toggle">
+        <input type="checkbox" id="autoSkip" />
+        <div class="track"></div>
+      </div>
+    </label>
+
+    <!--
+      ╔══════════════════════════════════════════════════════════╗
+      ║  ADDING A NEW FEATURE?  Copy the block below, give it   ║
+      ║  a unique data-key, update the label text, and add the  ║
+      ║  same key to FEATURES in popup.js and content.js.       ║
+      ╚══════════════════════════════════════════════════════════╝
+
+    <label class="feature-row disabled-row" data-key="randomEpisode">
+      <div class="feature-info">
+        <div class="feature-name">Random Episode</div>
+        <div class="feature-desc">Pick a random episode across all seasons</div>
+      </div>
+      <span class="badge">Coming soon</span>
+    </label>
+    -->
+
+    <label class="feature-row disabled-row" data-key="randomEpisode">
+      <div class="feature-info">
+        <div class="feature-name">Random Episode</div>
+        <div class="feature-desc">Pick a random episode across all seasons</div>
+      </div>
+      <span class="badge">Coming soon</span>
+    </label>
+
+  </div>
+
+  <div class="footer">
+    <div class="status-dot" id="statusDot"></div>
+    <span class="status-text" id="statusText">Not on Netflix</span>
+    <span class="version">v1.1.0</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
