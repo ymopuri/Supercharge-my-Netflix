@@ -1,39 +1,87 @@
-# Auto-Skip for Netflix 🍿
+# Supercharge my Netflix 🍿
 
-A lightweight, Manifest V3 Firefox extension that ensures uninterrupted binge-watching by automatically handling Netflix's pop-up prompts. 
+A lightweight browser extension that ensures uninterrupted binge-watching by automatically handling Netflix's pop-up prompts — no libraries, no build tools, no external requests.
 
-Built completely from scratch with plain vanilla JavaScript, this extension requires no external libraries, no build tools, and respects your privacy by keeping everything strictly local.
+Available for both **Firefox** and **Chrome** (Manifest V3).
+
+---
 
 ## ✨ Features
 
-- **Skips Intros:** Automatically clicks "Skip Intro" the moment it appears.
-- **Skips Recaps:** Bypasses "Previously on..." recaps.
-- **Auto-Plays Next Episode:** Automatically clicks the "Next Episode" button during the credits/outro.
-- **Bypasses AFK Prompts:** Automatically clicks "Continue Watching" when Netflix asks "Are you still watching?".
+- **Auto Skip Intro** — Clicks "Skip Intro" the moment it appears.
+- **Auto Skip Recap** — Bypasses "Previously on..." recaps without lifting a finger.
+- **Auto-Play Next Episode** — Clicks the "Next Episode" button during credits.
+- **Dismiss AFK Prompts** — Automatically confirms "Are you still watching?" so your session never pauses.
+- **Toggle via Popup** — Click the toolbar icon to turn Auto Skip on or off instantly — no page reload needed.
+
+## 🛠️ Developer Tools
+
+**Debug Mode** — When enabled, instead of clicking buttons, the extension logs all visible `data-uia` elements to the browser console whenever the player UI changes. Useful for diagnosing selector drift if Netflix updates its markup.
+
+Enable it from the popup → *Developer → Debug Mode*, then open DevTools (F12) → Console on any Netflix page.
+
+---
 
 ## 🔒 Privacy
 
-This extension operates **100% locally** on your device. 
+This extension operates **100% locally** on your device.
+
 - Zero data collection
 - Zero telemetry
 - Zero browsing history tracking
 - No external server requests
 
+---
+
 ## 🚀 Installation
 
-### From the Firefox Add-ons Store
+### Firefox
+
+**From the Add-ons Store (recommended)**
 https://addons.mozilla.org/en-US/firefox/addon/supercharge-my-netflix/
 
-### Manual / Developer Installation
-If you want to run the code locally or modify it:
-
+**Manual / Developer Installation**
 1. Clone or download this repository.
 2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
-3. Click the **"Load Temporary Add-on..."** button.
-4. Select the `manifest.json` file from this project's folder.
-5. Open Netflix and enjoy!
+3. Click **Load Temporary Add-on...**.
+4. Select `firefox/manifest.json`.
+5. Open Netflix and enjoy uninterrupted watching.
 
-## 🛠️ Technologies Used
-- JavaScript (ES6+)
-- Manifest V3 Browser Extension API
-- Standard DOM Ob
+### Edge
+
+**From the Edge Add-ons Store (recommended)**
+*(Edge Web Store listing is under review. Use the manual steps below.)*
+
+**Manual / Developer Installation**
+1. Clone or download this repository.
+2. Open Edge and navigate to `edge://extensions`.
+3. Enable **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the `edge/` folder.
+5. Open Netflix — the extension activates automatically.
+
+
+---
+
+## 📖 Usage
+
+Once installed the extension runs automatically on Netflix. The toolbar popup gives you a live status indicator (green dot = active on the current tab) and a toggle to pause all skipping without uninstalling the extension.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Please open an issue first to discuss what you'd like to change, then submit a pull request.
+
+If Netflix updates its player markup and a selector stops working, the quickest fix is to enable Debug Mode, watch the console on a Netflix page, find the new `data-uia` attribute, and send a PR updating the relevant selector list in `content.js`.
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE) for details.
+
+---
+
+## 📞 Support
+
+Open an issue on GitHub if you run into problems.

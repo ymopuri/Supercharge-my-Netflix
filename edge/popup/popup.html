@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Netflix Auto-Skip</title>
+  <title>Supercharge-my-Netflix</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
 
@@ -23,6 +23,7 @@
       --text-muted: #666;
       --on:         #E50914;
       --off:        #333;
+      --debug-on:   #d97706;
       --track-w:    44px;
       --track-h:    24px;
       --thumb:      20px;
@@ -183,6 +184,11 @@
       transform: translateX(calc(var(--track-w) - var(--thumb) - 4px));
     }
 
+    /* Debug toggle uses amber when on */
+    .toggle.debug input:checked + .track {
+      background: var(--debug-on);
+    }
+
     .feature-row.disabled-row .track {
       cursor: not-allowed;
     }
@@ -198,6 +204,42 @@
       padding: 2px 6px;
       border-radius: 3px;
       white-space: nowrap;
+    }
+
+    /* ── Debug section ── */
+    .debug-section {
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+
+    .debug-section .section-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+
+    .debug-pill {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #2a1a00;
+      color: #d97706;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .debug-hint {
+      font-size: 10px;
+      color: #d97706;
+      padding: 0 16px 10px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .debug-hint.visible {
+      display: block;
     }
 
     /* ── Footer ── */
@@ -248,7 +290,7 @@
       </svg>
     </div>
     <div class="header-text">
-      <h1>Netflix Auto-Skip</h1>
+      <h1>Supercharge-my-Netflix</h1>
       <p>CONTENT SKIP MANAGER</p>
     </div>
   </div>
@@ -270,9 +312,9 @@
 
     <!--
       ╔══════════════════════════════════════════════════════════╗
-      ║  ADDING A NEW FEATURE?  Copy the block below, give it   ║
-      ║  a unique data-key, update the label text, and add the  ║
-      ║  same key to FEATURES in popup.js and content.js.       ║
+      ║  ADDING A NEW FEATURE?  Copy the block below, give it    ║
+      ║  a unique data-key, update the label text, and add the   ║
+      ║  same key to FEATURES in popup.js and content.js.        ║
       ╚══════════════════════════════════════════════════════════╝
 
     <label class="feature-row disabled-row" data-key="randomEpisode">
@@ -294,10 +336,34 @@
 
   </div>
 
+  <!-- ── Debug section ──────────────────────────────────────── -->
+  <div class="debug-section">
+    <p class="section-label">
+      Developer
+      <span class="debug-pill">tools</span>
+    </p>
+
+    <label class="feature-row" data-key="debugMode">
+      <div class="feature-info">
+        <div class="feature-name">Debug Mode</div>
+        <div class="feature-desc">Log all visible buttons to console instead of clicking</div>
+      </div>
+      <div class="toggle debug">
+        <input type="checkbox" id="debugMode" />
+        <div class="track"></div>
+      </div>
+    </label>
+
+    <div class="debug-hint" id="debugHint">
+      Open F12 → Console on Netflix.<br>
+      Every visible <code>data-uia</code> button will be logged when the player UI changes.
+    </div>
+  </div>
+
   <div class="footer">
     <div class="status-dot" id="statusDot"></div>
     <span class="status-text" id="statusText">Not on Netflix</span>
-    <span class="version">v1.1.0</span>
+    <span class="version">v1.0</span>
   </div>
 
   <script src="popup.js"></script>
