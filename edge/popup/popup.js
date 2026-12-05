@@ -2,6 +2,7 @@
 
 const FEATURES = {
   autoSkip:  { default: true  },
+  enablePiP: { default: true  },
   debugMode: { default: false },
   // randomEpisode: { default: false },  // ← hint to the future
 };

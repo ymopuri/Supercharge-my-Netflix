@@ -14,6 +14,7 @@
 
 const FEATURE_DEFAULTS = {
   autoSkip: true,
+  enablePiP: true,
   debugMode: false,
     // randomEpisode: false,  // ← hint to the future
 };
@@ -35,6 +36,7 @@ chrome.storage.onChanged.addListener((changes) => {
     if (key in features) {
       features[key] = newValue;
       console.log(`[smnflx] "${key}" → ${newValue}`);
+      if (key === "enablePiP") newValue ? unlockPiP() : relockPiP();
     }
   }
 });
@@ -102,6 +104,34 @@ function scanAndClick() {
   }
 }
 
+// ── Picture-in-Picture ──────────────────────────────────────────────────────
+// Netflix puts `disablepictureinpicture` on its <video>, which hides the
+// browser's native PiP control. We remove it; when the toggle is switched off
+// we put it back on the videos we touched, so the player is as Netflix ships it.
+
+const PIP_ATTR = "disablepictureinpicture";
+const pipUnlocked = new WeakSet(); // videos we removed the attribute from
+
+function unlockPiP() {
+  if (!features.enablePiP) return;
+  // The selector only matches videos that still carry the attribute, so this
+  // is a no-op on most mutations.
+  for (const video of document.querySelectorAll(`video[${PIP_ATTR}]`)) {
+    video.removeAttribute(PIP_ATTR);
+    pipUnlocked.add(video);
+    console.log("[smnflx] PiP unlocked");
+  }
+}
+
+function relockPiP() {
+  for (const video of document.querySelectorAll("video")) {
+    if (pipUnlocked.has(video)) {
+      video.setAttribute(PIP_ATTR, "");
+      pipUnlocked.delete(video);
+    }
+  }
+}
+
 function debugScan() {
   const visible = [...document.querySelectorAll("[data-uia]")]
     .filter(isVisible)
@@ -120,6 +150,7 @@ function onMutation() {
   // debounceTimer = setTimeout(DEBUG ? debugScan : scanAndClick, DEBOUNCE_MS);
   debounceTimer = setTimeout(() => {
   if (features.debugMode) debugScan();
+  unlockPiP();
   scanAndClick();
   }, DEBOUNCE_MS);
 }
@@ -134,8 +165,15 @@ function start() {
   }
 
   const observer = new MutationObserver(onMutation);
-  observer.observe(document.body, { childList: true, subtree: true });
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    // Also wake up if Netflix re-adds the PiP block to a video we unlocked.
+    attributes: true,
+    attributeFilter: [PIP_ATTR],
+  });
 
+  unlockPiP();
   scanAndClick();
   console.log("[smnflx] Extension active.");
 }
