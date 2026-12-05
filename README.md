@@ -2,7 +2,7 @@
 
 A lightweight browser extension that ensures uninterrupted binge-watching by automatically handling Netflix's pop-up prompts — no libraries, no build tools, no external requests.
 
-Available for both **Firefox** and **Chrome** (Manifest V3).
+Available for both **Firefox** and **Microsoft Edge** (Manifest V3).
 
 ---
 
@@ -12,11 +12,12 @@ Available for both **Firefox** and **Chrome** (Manifest V3).
 - **Auto Skip Recap** — Bypasses "Previously on..." recaps without lifting a finger.
 - **Auto-Play Next Episode** — Clicks the "Next Episode" button during credits.
 - **Dismiss AFK Prompts** — Automatically confirms "Are you still watching?" so your session never pauses.
-- **Toggle via Popup** — Click the toolbar icon to turn Auto Skip on or off instantly — no page reload needed.
+- **Enable Picture-in-Picture** — Netflix blocks the browser's built-in PiP on its player; this removes the block so you can pop the video out. Switching it off restores Netflix's default.
+- **Toggle via Popup** — Click the toolbar icon to turn Auto Skip or PiP on or off instantly — no page reload needed.
 
 ## 🛠️ Developer Tools
 
-**Debug Mode** — When enabled, instead of clicking buttons, the extension logs all visible `data-uia` elements to the browser console whenever the player UI changes. Useful for diagnosing selector drift if Netflix updates its markup.
+**Debug Mode** — When enabled, the extension also logs all visible `data-uia` elements to the browser console whenever the player UI changes. Skipping keeps working as normal (turn Auto Skip off if you want to only observe). Useful for diagnosing selector drift if Netflix updates its markup.
 
 Enable it from the popup → *Developer → Debug Mode*, then open DevTools (F12) → Console on any Netflix page.
 
