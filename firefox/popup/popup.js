@@ -39,6 +39,11 @@ function updateDebugHint() {
   if (hint) hint.classList.toggle("visible", !!on);
 }
 
+// ── Version (single source of truth: manifest.json) ──────────────────────────
+
+document.getElementById("version").textContent =
+  "v" + browser.runtime.getManifest().version;
+
 // ── Status indicator ─────────────────────────────────────────────────────────
 
 browser.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {

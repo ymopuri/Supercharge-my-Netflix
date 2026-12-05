@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Supercharge my Netflix",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Automatically skips intros, recaps, and outros on Netflix, and dismisses the 'Are you still watching?' prompt.",
   "icons": {
     "16": "icon.svg",
